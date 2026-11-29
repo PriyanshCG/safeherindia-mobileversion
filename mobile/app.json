@@ -24,7 +24,11 @@
         "CAMERA",
         "RECORD_AUDIO",
         "SEND_SMS",
-        "VIBRATE"
+        "VIBRATE",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
       ]
     },
     "web": {
@@ -36,6 +40,11 @@
       "expo-sharing",
       "expo-video",
       "expo-audio"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "4070e4ca-913e-4487-9b9a-7d6331aa2125"
+      }
+    }
   }
 }
