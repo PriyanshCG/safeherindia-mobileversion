@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="safeherGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#763856"/>
+      <stop offset="50%" stop-color="#8B4668"/>
+      <stop offset="100%" stop-color="#C94A7D"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#safeherGrad)"/>
+  <circle cx="256" cy="256" r="168" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="4"/>
+  <g transform="translate(112, 112) scale(4.5)">
+    <path d="M32 54C16 49 10 36 12 22C20 26 26 35 28 46" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M32 54C48 49 54 36 52 22C44 26 38 35 36 46" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M21 25C23 15 27.5 10.5 32 8.5C36.5 10.5 41 15 43 25" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="32" cy="22.5" r="4.2" fill="#FFD9E2"/>
+    <path d="M27 33C27 29.2 37 29.2 37 33L34.2 46.5C33.5 49 30.5 49 29.8 46.5L27 33Z" fill="#FFD9E2"/>
+  </g>
+</svg>
