@@ -20,3 +20,9 @@ mobile/web-build/
 # OS / Editor
 .DS_Store
 Thumbs.db
+
+# Local AI / tool config
+.agents/
+**/.claude/
+mobile/AGENTS.md
+safeher_india_girl_portrait.jpeg
