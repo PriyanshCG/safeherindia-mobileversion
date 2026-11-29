@@ -12,7 +12,7 @@
     "android": {
       "package": "com.safeherindia.app",
       "adaptiveIcon": {
-        "backgroundColor": "#FAF5F8",
+        "backgroundColor": "#2D1B2E",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
