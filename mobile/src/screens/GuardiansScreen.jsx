@@ -130,8 +130,13 @@ export default function GuardiansScreen() {
           </View>
 
           <View style={styles.pickerWrap}>
-            <Picker selectedValue={relationship} onValueChange={setRelationship}>
-              {RELATIONSHIPS.map((rel) => (<Picker.Item key={rel} label={rel} value={rel}/>))}
+            <Picker
+              selectedValue={relationship}
+              onValueChange={setRelationship}
+              style={{ color: COLORS.text, backgroundColor: COLORS.white }}
+              dropdownIconColor={COLORS.text}
+            >
+              {RELATIONSHIPS.map((rel) => (<Picker.Item key={rel} label={rel} value={rel} color={COLORS.text}/>))}
             </Picker>
           </View>
 

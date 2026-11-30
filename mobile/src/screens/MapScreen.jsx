@@ -23,7 +23,10 @@ export default function MapScreen() {
                 setLoading(false);
                 return;
             }
-            const loc = await Location.getCurrentPositionAsync({});
+            let loc = await Location.getLastKnownPositionAsync({ maxAge: 120000 });
+            if (!loc) {
+                loc = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+            }
             const { latitude, longitude } = loc.coords;
             setRegion({
                 latitude,
@@ -31,8 +34,13 @@ export default function MapScreen() {
                 latitudeDelta: 0.035,
                 longitudeDelta: 0.035,
             });
-            const res = await apiClient.get(`/places/nearby?lat=${latitude}&lng=${longitude}`);
-            setPlaces(res.data.places || []);
+            try {
+                const res = await apiClient.get(`/places/nearby?lat=${latitude}&lng=${longitude}`, { timeout: 25000 });
+                setPlaces(res.data.places || []);
+            }
+            catch (_) {
+                setPlaces([]);
+            }
         }
         catch (err) {
             setError('Unable to load nearby safety places right now. Please try again.');

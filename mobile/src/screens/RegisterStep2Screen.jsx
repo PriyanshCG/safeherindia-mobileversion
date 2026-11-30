@@ -131,9 +131,9 @@ export default function RegisterStep2Screen({ navigation, route }) {
           <View style={styles.fieldGroup}>
             <Text style={styles.label}>Relationship</Text>
             <View style={styles.pickerWrap}>
-              <Picker selectedValue={relationship} onValueChange={setRelationship} style={{ color: relationship ? C.text : C.textMuted }}>
-                <Picker.Item label="Select relationship" value=""/>
-                {['Mother', 'Father', 'Sister', 'Brother', 'Spouse', 'Friend', 'Relative', 'Other'].map((r) => (<Picker.Item key={r} label={r} value={r}/>))}
+              <Picker selectedValue={relationship} onValueChange={setRelationship} style={{ color: C.text, backgroundColor: '#fff' }} dropdownIconColor={C.text}>
+                <Picker.Item label="Select relationship" value="" color={C.textMuted}/>
+                {['Mother', 'Father', 'Sister', 'Brother', 'Spouse', 'Friend', 'Relative', 'Other'].map((r) => (<Picker.Item key={r} label={r} value={r} color={C.text}/>))}
               </Picker>
             </View>
           </View>

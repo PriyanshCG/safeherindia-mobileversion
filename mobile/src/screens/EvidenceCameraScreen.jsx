@@ -57,6 +57,8 @@ export default function EvidenceCameraScreen({ navigation }) {
   const [showGallery, setShowGallery] = useState(false);
   const [filter, setFilter] = useState('all'); // all | photo | video
   const [selectedItem, setSelectedItem] = useState(null);
+  const [selectMode, setSelectMode] = useState(false);
+  const [selectedMediaIds, setSelectedMediaIds] = useState([]);
 
   const [guardians, setGuardians] = useState([]);
   const [selectedGuardianIds, setSelectedGuardianIds] = useState([]);
@@ -136,6 +138,52 @@ export default function EvidenceCameraScreen({ navigation }) {
     setSelectedGuardianIds((prev) =>
       prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
     );
+  };
+
+  // Toggle media item selection in multi-select gallery mode
+  const toggleMediaSelect = (id) => {
+    setSelectedMediaIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  };
+
+  // Share multiple selected photos/videos together
+  const handleShareMultiple = async () => {
+    const items = gallery.filter((g) => selectedMediaIds.includes(g.id));
+    if (items.length === 0) return;
+    try {
+      const available = await Sharing.isAvailableAsync();
+      if (!available) {
+        Alert.alert('Unavailable', 'File sharing is not available on this device.');
+        return;
+      }
+      for (const item of items) {
+        await Sharing.shareAsync(item.uri, {
+          dialogTitle: `Share Evidence (${items.length} selected)`,
+        });
+      }
+    } catch (_) {
+      Alert.alert('Share Failed', 'Could not share selected evidence files.');
+    }
+  };
+
+  // Delete multiple selected items
+  const handleDeleteMultiple = () => {
+    if (selectedMediaIds.length === 0) return;
+    Alert.alert('Delete Selected', `Remove ${selectedMediaIds.length} item(s) from gallery?`, [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Delete',
+        style: 'destructive',
+        onPress: async () => {
+          const updated = gallery.filter((g) => !selectedMediaIds.includes(g.id));
+          setGallery(updated);
+          await AsyncStorage.setItem(GALLERY_KEY, JSON.stringify(updated));
+          setSelectedMediaIds([]);
+          setSelectMode(false);
+        },
+      },
+    ]);
   };
 
   // Share actual photo/video file via system share sheet (WhatsApp, etc.)
@@ -334,11 +382,32 @@ export default function EvidenceCameraScreen({ navigation }) {
       <Modal visible={showGallery} animationType="slide" onRequestClose={() => setShowGallery(false)}>
         <View style={styles.galContainer}>
           <View style={styles.galHeader}>
-            <TouchableOpacity style={styles.galBack} onPress={() => setShowGallery(false)}>
+            <TouchableOpacity
+              style={styles.galBack}
+              onPress={() => {
+                setSelectMode(false);
+                setSelectedMediaIds([]);
+                setShowGallery(false);
+              }}
+            >
               <Ionicons name="arrow-back" size={22} color={C.text} />
             </TouchableOpacity>
-            <Text style={styles.galTitle}>Evidence Gallery</Text>
-            <Text style={styles.galCount}>{filteredGallery.length} items</Text>
+            <Text style={styles.galTitle}>
+              {selectMode ? `${selectedMediaIds.length} Selected` : 'Evidence Gallery'}
+            </Text>
+            {gallery.length > 0 ? (
+              <TouchableOpacity
+                style={styles.selectToggleBtn}
+                onPress={() => {
+                  setSelectMode((m) => !m);
+                  setSelectedMediaIds([]);
+                }}
+              >
+                <Text style={styles.selectToggleText}>{selectMode ? 'Cancel' : 'Select'}</Text>
+              </TouchableOpacity>
+            ) : (
+              <Text style={styles.galCount}>0 items</Text>
+            )}
           </View>
 
           {/* Filter tabs */}
@@ -375,36 +444,65 @@ export default function EvidenceCameraScreen({ navigation }) {
                 </Text>
               </View>
             }
-            renderItem={({ item }) => (
-              <TouchableOpacity
-                style={styles.gridCard}
-                activeOpacity={0.85}
-                onPress={() => setSelectedItem(item)}
-              >
-                <Image source={{ uri: item.uri }} style={styles.gridImg} />
-                <View style={styles.typeBadge}>
-                  <Ionicons
-                    name={item.type === 'video' ? 'videocam' : 'camera'}
-                    size={12}
-                    color="#fff"
-                  />
-                  <Text style={styles.typeBadgeText}>
-                    {item.type === 'video' ? 'VIDEO' : 'PHOTO'}
-                  </Text>
-                </View>
-                <View style={styles.gridFooter}>
-                  <Text style={styles.gridDate} numberOfLines={1}>
-                    {new Date(item.createdAt).toLocaleDateString('en-IN', {
-                      day: 'numeric',
-                      month: 'short',
-                      hour: '2-digit',
-                      minute: '2-digit',
-                    })}
-                  </Text>
-                </View>
-              </TouchableOpacity>
-            )}
+            renderItem={({ item }) => {
+              const isSelected = selectedMediaIds.includes(item.id);
+              return (
+                <TouchableOpacity
+                  style={[styles.gridCard, isSelected && styles.gridCardSelected]}
+                  activeOpacity={0.85}
+                  onLongPress={() => {
+                    if (!selectMode) setSelectMode(true);
+                    toggleMediaSelect(item.id);
+                  }}
+                  onPress={() => {
+                    if (selectMode) toggleMediaSelect(item.id);
+                    else setSelectedItem(item);
+                  }}
+                >
+                  <Image source={{ uri: item.uri }} style={styles.gridImg} />
+                  <View style={styles.typeBadge}>
+                    <Ionicons
+                      name={item.type === 'video' ? 'videocam' : 'camera'}
+                      size={12}
+                      color="#fff"
+                    />
+                    <Text style={styles.typeBadgeText}>
+                      {item.type === 'video' ? 'VIDEO' : 'PHOTO'}
+                    </Text>
+                  </View>
+                  {selectMode && (
+                    <View style={[styles.checkCircle, isSelected && styles.checkCircleActive]}>
+                      {isSelected && <Ionicons name="checkmark" size={14} color="#fff" />}
+                    </View>
+                  )}
+                  <View style={styles.gridFooter}>
+                    <Text style={styles.gridDate} numberOfLines={1}>
+                      {new Date(item.createdAt).toLocaleDateString('en-IN', {
+                        day: 'numeric',
+                        month: 'short',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                      })}
+                    </Text>
+                  </View>
+                </TouchableOpacity>
+              );
+            }}
           />
+
+          {selectMode && selectedMediaIds.length > 0 && (
+            <View style={styles.multiBar}>
+              <TouchableOpacity style={styles.multiShareBtn} onPress={handleShareMultiple}>
+                <Ionicons name="share-social-outline" size={18} color="#fff" />
+                <Text style={styles.multiShareText}>
+                  Share Selected ({selectedMediaIds.length})
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.multiDelBtn} onPress={handleDeleteMultiple}>
+                <Ionicons name="trash-outline" size={18} color={C.sosRed} />
+              </TouchableOpacity>
+            </View>
+          )}
         </View>
 
         {/* Preview & Send to Selected Guardians Modal */}
@@ -529,6 +627,15 @@ const styles = StyleSheet.create({
   filterTextActive: { color: '#fff' },
   gridContent: { padding: 16, gap: 12 },
   gridCard: { flex: 1, maxWidth: '48.5%', backgroundColor: C.surface, borderRadius: 14, overflow: 'hidden', borderWidth: 1, borderColor: C.outline },
+  gridCardSelected: { borderColor: C.primary, borderWidth: 2.5 },
+  selectToggleBtn: { paddingHorizontal: 14, paddingVertical: 6, borderRadius: 999, backgroundColor: C.softBlush },
+  selectToggleText: { fontSize: 12, fontWeight: '700', color: C.primary },
+  checkCircle: { position: 'absolute', top: 8, right: 8, width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: '#fff', backgroundColor: 'rgba(45,27,46,0.5)', alignItems: 'center', justifyContent: 'center' },
+  checkCircleActive: { backgroundColor: C.primary, borderColor: C.primary },
+  multiBar: { flexDirection: 'row', gap: 10, padding: 16, backgroundColor: C.surface, borderTopWidth: 1, borderTopColor: C.outline },
+  multiShareBtn: { flex: 1, height: 48, borderRadius: 12, backgroundColor: C.primary, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
+  multiShareText: { color: '#fff', fontWeight: '700', fontSize: 14 },
+  multiDelBtn: { width: 48, height: 48, borderRadius: 12, backgroundColor: '#FFEBEE', alignItems: 'center', justifyContent: 'center' },
   gridImg: { width: '100%', height: 150, backgroundColor: '#2D1B2E' },
   typeBadge: { position: 'absolute', top: 8, left: 8, flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: 'rgba(45,27,46,0.78)', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999 },
   typeBadgeText: { fontSize: 10, fontWeight: '700', color: '#fff' },
