@@ -652,11 +652,11 @@ Distributed under the **MIT License**.
 
 ## 👤 Author
 
-- **Name:** `[YOUR_NAME]`
-- **College:** `[YOUR_COLLEGE_NAME]`
-- **Course:** `[YOUR_COURSE / SEMESTER]`
+- **Name:** Priyansh Patel
+- **Course:** B.Tech CSE
 - **GitHub:** [PriyanshCG](https://github.com/PriyanshCG)
-- **LinkedIn:** `[YOUR_LINKEDIN_URL]`
-- **Email:** `[YOUR_EMAIL]`
+- **LinkedIn:** [Priyansh Patel](https://www.linkedin.com/in/priyansh-patel-291377410/)
+- **YouTube:** [@PriyanshPatel-d7i](https://www.youtube.com/@PriyanshPatel-d7i)
+- **Email:** priyansh30407@gmail.com
 
 > If this project helped you, please give it a ⭐ on GitHub!
