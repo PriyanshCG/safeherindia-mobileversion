@@ -20,10 +20,12 @@ const estimateCrowdLevel = (nearbyCount300m, importance = 0) => {
   return 'Quiet';
 };
 
-// Fast search via Photon (OpenStreetMap-based, no strict cloud IP rate limit)
+// Queries Photon within a strict ~5km bounding box
 const searchPhoton = async (lat, lng, queryType) => {
+  const delta = 0.045; // ~5km
+  const bbox = `${lng - delta},${lat - delta},${lng + delta},${lat + delta}`;
   const res = await axios.get('https://photon.komoot.io/api/', {
-    params: { q: queryType, lat, lon: lng, limit: 12 },
+    params: { q: queryType, lat, lon: lng, bbox, limit: 20 },
     timeout: 6000,
   });
   return (res.data?.features || [])
@@ -48,12 +50,12 @@ const searchPhoton = async (lat, lng, queryType) => {
     .filter(Boolean);
 };
 
-// Fallback search via OpenStreetMap Nominatim
+// Queries OpenStreetMap Nominatim within a strict ~5km bounding box
 const searchNominatim = async (lat, lng, queryType) => {
-  const delta = 0.04;
+  const delta = 0.045; // ~5km
   const viewbox = `${lng - delta},${lat + delta},${lng + delta},${lat - delta}`;
   const res = await axios.get('https://nominatim.openstreetmap.org/search', {
-    params: { q: queryType, format: 'json', bounded: 1, viewbox, limit: 10 },
+    params: { q: queryType, format: 'json', bounded: 1, viewbox, limit: 20 },
     headers: { 'User-Agent': 'SafeHerIndiaApp/1.0' },
     timeout: 6000,
   });
@@ -73,26 +75,29 @@ const searchNominatim = async (lat, lng, queryType) => {
   });
 };
 
-// Fetches nearby hospitals and police stations (Photon primary, Nominatim fallback)
+// Fetches nearby hospitals and police stations strictly within 5 km, closest first
 const fetchNearbySafetyPlaces = async (lat, lng) => {
-  let combined = [];
-  try {
-    const [hospitals, police] = await Promise.all([
-      searchPhoton(lat, lng, 'hospital'),
-      searchPhoton(lat, lng, 'police'),
-    ]);
-    combined = [...hospitals, ...police];
-  } catch (_) {
-    try {
-      const hospitals = await searchNominatim(lat, lng, 'hospital');
-      const police = await searchNominatim(lat, lng, 'police');
-      combined = [...hospitals, ...police];
-    } catch (_) {
-      combined = [];
-    }
-  }
+  const results = await Promise.allSettled([
+    searchNominatim(lat, lng, 'hospital'),
+    searchNominatim(lat, lng, 'police'),
+    searchPhoton(lat, lng, 'hospital'),
+    searchPhoton(lat, lng, 'police'),
+  ]);
 
-  combined = combined.filter((p) => p.distanceMeters <= 10000);
+  const raw = results
+    .filter((r) => r.status === 'fulfilled')
+    .flatMap((r) => r.value);
+
+  // Deduplicate by name + rounded coordinates and keep strictly within 5 km (5000m)
+  const seen = new Set();
+  const combined = [];
+  for (const p of raw) {
+    if (p.distanceMeters > 5000) continue;
+    const key = `${p.type}-${p.name.toLowerCase()}-${p.lat.toFixed(3)}-${p.lng.toFixed(3)}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    combined.push(p);
+  }
 
   const withCrowd = combined.map((place) => {
     const nearbyCount300m = combined.filter(
@@ -113,6 +118,7 @@ const fetchNearbySafetyPlaces = async (lat, lng) => {
     };
   });
 
+  // Sort closest first
   withCrowd.sort((a, b) => a.distanceMeters - b.distanceMeters);
   return withCrowd.slice(0, 20);
 };
