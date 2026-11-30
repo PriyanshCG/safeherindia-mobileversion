@@ -129,15 +129,25 @@ export default function GuardiansScreen() {
             <TextInput style={styles.phoneInput} placeholder="10-digit number" placeholderTextColor={COLORS.textMuted} keyboardType="number-pad" maxLength={10} value={phone} onChangeText={(val) => setPhone(val.replace(/[^0-9]/g, ''))}/>
           </View>
 
-          <View style={styles.pickerWrap}>
-            <Picker
-              selectedValue={relationship}
-              onValueChange={setRelationship}
-              style={{ color: COLORS.text, backgroundColor: COLORS.white }}
-              dropdownIconColor={COLORS.text}
-            >
-              {RELATIONSHIPS.map((rel) => (<Picker.Item key={rel} label={rel} value={rel} color={COLORS.text}/>))}
-            </Picker>
+          <View style={styles.relSection}>
+            <Text style={styles.relLabel}>Relationship</Text>
+            <View style={styles.relChips}>
+              {RELATIONSHIPS.map((rel) => {
+                const active = relationship === rel;
+                return (
+                  <TouchableOpacity
+                    key={rel}
+                    style={[styles.relChip, active && styles.relChipActive]}
+                    onPress={() => setRelationship(rel)}
+                    activeOpacity={0.8}
+                  >
+                    <Text style={[styles.relChipText, active && styles.relChipTextActive]}>
+                      {rel}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
           </View>
 
           <TouchableOpacity style={styles.primaryRow} onPress={() => setIsPrimary(!isPrimary)}>
@@ -242,12 +252,23 @@ const styles = StyleSheet.create({
     },
     prefixText: { color: COLORS.primary, fontWeight: '700' },
     phoneInput: { flex: 1, paddingHorizontal: 10, paddingVertical: 10, color: COLORS.text },
-    pickerWrap: {
+    relSection: { marginBottom: SPACING.sm },
+    relLabel: { fontSize: 13, fontWeight: '700', color: COLORS.text, marginBottom: 8 },
+    relChips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+    relChip: {
+        paddingHorizontal: 14,
+        paddingVertical: 8,
+        borderRadius: 999,
+        backgroundColor: COLORS.blush,
         borderWidth: 1,
         borderColor: COLORS.border,
-        borderRadius: RADIUS.input,
-        marginBottom: SPACING.sm,
     },
+    relChipActive: {
+        backgroundColor: COLORS.primary,
+        borderColor: COLORS.primary,
+    },
+    relChipText: { fontSize: 13, fontWeight: '600', color: COLORS.text },
+    relChipTextActive: { color: COLORS.white },
     primaryRow: { flexDirection: 'row', alignItems: 'center', marginBottom: SPACING.md },
     primaryLabel: { marginLeft: 8, color: COLORS.text, fontSize: 13 },
     saveBtn: {

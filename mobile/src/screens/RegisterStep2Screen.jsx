@@ -130,11 +130,20 @@ export default function RegisterStep2Screen({ navigation, route }) {
 
           <View style={styles.fieldGroup}>
             <Text style={styles.label}>Relationship</Text>
-            <View style={styles.pickerWrap}>
-              <Picker selectedValue={relationship} onValueChange={setRelationship} style={{ color: C.text, backgroundColor: '#fff' }} dropdownIconColor={C.text}>
-                <Picker.Item label="Select relationship" value="" color={C.textMuted}/>
-                {['Mother', 'Father', 'Sister', 'Brother', 'Spouse', 'Friend', 'Relative', 'Other'].map((r) => (<Picker.Item key={r} label={r} value={r} color={C.text}/>))}
-              </Picker>
+            <View style={styles.relChips}>
+              {['Mother', 'Father', 'Sister', 'Brother', 'Spouse', 'Friend', 'Relative', 'Other'].map((r) => {
+                const active = relationship === r;
+                return (
+                  <TouchableOpacity
+                    key={r}
+                    style={[styles.relChip, active && styles.relChipActive]}
+                    onPress={() => setRelationship(r)}
+                    activeOpacity={0.8}
+                  >
+                    <Text style={[styles.relChipText, active && styles.relChipTextActive]}>{r}</Text>
+                  </TouchableOpacity>
+                );
+              })}
             </View>
           </View>
 
@@ -193,7 +202,11 @@ const styles = StyleSheet.create({
     phoneRow: { flexDirection: 'row', gap: 8 },
     phonePre: { height: 48, paddingHorizontal: 12, borderRadius: 12, borderWidth: 1, borderColor: '#D6C1C8', backgroundColor: '#F4EFF2', alignItems: 'center', justifyContent: 'center' },
     phonePreText: { fontSize: 14, fontWeight: '600', color: '#2D1B2E' },
-    pickerWrap: { borderWidth: 1, borderColor: '#D6C1C8', borderRadius: 12, backgroundColor: '#fff', overflow: 'hidden' },
+    relChips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 },
+    relChip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, backgroundColor: '#FFF1F3', borderWidth: 1, borderColor: '#EDDFE1' },
+    relChipActive: { backgroundColor: '#8B4668', borderColor: '#8B4668' },
+    relChipText: { fontSize: 13, fontWeight: '600', color: '#2D1B2E' },
+    relChipTextActive: { color: '#fff' },
     contactBtn: { height: 48, borderRadius: 14, borderWidth: 1, borderColor: '#8B4668', backgroundColor: '#fff', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
     contactBtnText: { fontSize: 14, fontWeight: '600', color: '#8B4668' },
     footerBtns: { flexDirection: 'row', gap: 12, marginTop: 8 },
