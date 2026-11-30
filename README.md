@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="./safeher_india_app_logo.svg" alt="SafeHer India Logo" width="110" />
+<img src="./safeher_india_apk_icon_midnight_plum.svg" alt="SafeHer India Logo" width="110" />
 
 # SafeHer India
 
 **Empowering Every Journey Across India — Personal Safety & Emergency Companion**
 
-A full-stack React Native (Android) women's safety application with one-tap SOS alerts, Guardian Network management, Safe Map with nearby hospitals and police stations, Evidence Camera with gallery sharing, Fake Call, Wellness Hub, and live Current Affairs.
+A full-stack React Native (Android) women's safety application with one-tap SOS alerts, Guardian Network management, Safe Map with nearby hospitals and police stations within 5 km, Evidence Camera with multi-select gallery sharing, Fake Call, Wellness Hub, and live Current Affairs.
 
 <p>
   <img src="https://img.shields.io/badge/React%20Native-0.88.1-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React Native" />
@@ -20,6 +20,7 @@ A full-stack React Native (Android) women's safety application with one-tap SOS 
 
 <p>
   <a href="[ADD_GOOGLE_DRIVE_APK_LINK]">Download APK (Google Drive)</a> •
+  <a href="https://expo.dev/artifacts/eas/TA9wBD4tVwlDJZWb7lLxrWw14AvVDOY09I6R2OPr0Q4.apk">EAS APK Build</a> •
   <a href="https://safeherindia-mobileversion.onrender.com/">Live Backend API</a> •
   <a href="[ADD_DEMO_VIDEO_LINK]">Demo Video</a> •
   <a href="https://github.com/PriyanshCG/safeherindia-mobileversion/issues">Report a Bug</a>
@@ -58,7 +59,7 @@ A full-stack React Native (Android) women's safety application with one-tap SOS 
 
 **The Problem:** Women commuting alone—especially late at night or in unfamiliar areas—often face delays in reaching trusted contacts, finding the nearest police station or hospital, or discreetly exiting uncomfortable situations.
 
-**The Solution:** **SafeHer India** brings emergency SOS alerts, a trusted Guardian Network, nearby safety-place discovery, evidence capture, a realistic fake call, helplines, safety guides, and live women's safety news into one mobile app.
+**The Solution:** **SafeHer India** brings emergency SOS alerts, a trusted Guardian Network, 5 km nearby safety-place discovery, evidence capture with multi-item sharing, a realistic fake call, helplines, safety guides, and live women's safety news into one mobile app.
 
 **Target Users:** Women commuters, college students, solo travelers, and working professionals across India.
 
@@ -67,7 +68,7 @@ A full-stack React Native (Android) women's safety application with one-tap SOS 
 ### Key Highlights
 - 2-step onboarding with live password strength meter (Weak blocked; Medium/Good/Strong allowed) and duplicate-free Guardian setup.
 - 5-second cancelable SOS countdown that logs GPS coordinates to MongoDB and opens the device SMS composer pre-filled with a Google Maps link.
-- Zero-cost nearby safety places using OpenStreetMap Nominatim + free Google News RSS feed (no paid Places or News API keys required).
+- Zero-cost interactive Safe Map (OpenStreetMap + Leaflet in WebView) with nearby hospitals & police stations strictly within **5 km** (Photon + Nominatim) and free Google News RSS feed.
 - Cloud-hosted Express API on Render and standalone Android `.apk` built with Expo EAS.
 
 ---
@@ -76,18 +77,18 @@ A full-stack React Native (Android) women's safety application with one-tap SOS 
 
 | Feature | Description | Tech Used |
 |---|---|---|
-| **Animated Splash & Portrait Login** | 2–3s animated SVG logo splash screen, portrait backdrop with swipe-up login sheet, and red-highlighted validation errors | `react-native-svg`, `Animated`, `PanResponder`, `expo-linear-gradient` |
-| **2-Step Registration** | Step 1: Name, email, `+91` phone, password strength bars (Red/Yellow/Light Green/Dark Green), confirm-password check, terms. Step 2: Add primary emergency contact (or skip), with back-to-Step-1 navigation | `express-validator`, `bcryptjs`, `@react-native-picker/picker` |
+| **Animated Splash & Portrait Login** | 2–3s animated Midnight Plum SVG logo splash screen, portrait backdrop with swipe-up login sheet, and red-highlighted validation errors | `react-native-svg`, `Animated`, `PanResponder`, `expo-linear-gradient` |
+| **2-Step Registration** | Step 1: Name, email, `+91` phone, password strength bars (Red/Yellow/Light Green/Dark Green), confirm-password check, terms. Step 2: Add primary emergency contact with relationship pill chips (or skip), plus back-to-Step-1 navigation | `express-validator`, `bcryptjs` |
 | **SOS Button & 5s Countdown** | Guards against 0-guardian state (prompts to add guardian or call 112); 5s cancelable countdown fetches GPS, saves alert to backend, and opens SMS with Google Maps link | `expo-location`, `expo-sms`, `POST /api/alerts` |
-| **Guardian Network** | Add up to 5 emergency contacts with relationship dropdown, primary contact toggle, phone contact picker, and duplicate phone prevention | `expo-contacts/legacy`, `Guardian` model, `/api/guardians` |
-| **Safe Map** | Interactive map with live traffic layer, markers for nearby hospitals & police stations within 4 km, approximate crowd badge (`Busy`/`Moderate`/`Quiet`), and Google Maps directions | `react-native-maps`, OpenStreetMap Nominatim, `GET /api/places/nearby` |
+| **Guardian Network** | Add up to 5 emergency contacts with themed relationship pill chips (`Mother`, `Father`, etc.), primary contact toggle, phone contact picker, and duplicate phone prevention | `expo-contacts/legacy`, `Guardian` model, `/api/guardians` |
+| **Safe Map (5 km Radius)** | Interactive OpenStreetMap/Leaflet map with your live location dot, Hospital & Police pins within 5 km, tap-list-to-zoom sync, approximate crowd badge (`Busy`/`Moderate`/`Quiet`), and Google Maps directions | `react-native-webview`, Leaflet.js, Photon + Nominatim, `GET /api/places/nearby` |
 | **Fast Share Live Location** | Uses last-known GPS (or balanced GPS with 4.5s timeout) to quickly open SMS with a live Google Maps link | `expo-location`, `expo-sms` |
-| **Evidence Camera & Gallery** | Photo/video capture with flash/torch toggle, `1.0x–4.0x` zoom controls, structured 2-column gallery (`All`/`Photos`/`Videos`), video playback, and sharing to selected guardians | `expo-camera`, `expo-video`, `expo-sharing`, `expo-sms`, `AsyncStorage` |
-| **Fake Call** | Configurable caller name and timer (`Now`, `10s`, `30s`, `1 min`), looping ringtone + vibration, and active call screen with continuous `MM:SS` timer, mute/speaker toggles, and hang up | `expo-audio`, `Vibration` |
+| **Evidence Camera & Gallery** | Photo/video capture with flash/torch toggle, `1.0x–4.0x` zoom controls, structured 2-column gallery (`All`/`Photos`/`Videos`), multi-select & **Share Selected (N)**, video playback, and SMS alert to selected guardians | `expo-camera`, `expo-video`, `expo-sharing`, `expo-sms`, `AsyncStorage` |
+| **Fake Call** | Configurable caller name and timer (`Now`, `10s`, `30s`, `1 min`), looping ringtone + vibration, and active call screen with continuous `MM:SS` timer, mute/speaker toggles, and hang up | `expo-audio`, `expo-asset`, `Vibration` |
 | **Emergency Helplines** | One-tap dialing for `112`, `1091`, `181`, and `100` | `Linking` (`tel:`) |
 | **Wellness Hub** | 5 safety guide categories (`Self Defence`, `Travel Safety`, `Mental Health`, `Safety Tips`, `Purse Essentials`) with bookmarks and related YouTube video links | `expo-linking`, `WellnessHubScreen.jsx` |
 | **Current Affairs** | Live Indian women's safety news from Google News RSS (15 latest items, 1-hour server cache, pull-to-refresh) | `axios`, `rss-parser`, `GET /api/news` |
-| **Alert History** | Timeline of past SOS alerts with timestamps and quick link to Safe Map | `GET /api/alerts` |
+| **Alert History** | Redesigned timeline with summary card, relative timestamps, formatted GPS coordinates, **Open in Google Maps**, and **Safe Map** links | `GET /api/alerts`, `expo-linking` |
 | **Profile & Settings** | Editable profile photo (also shown in More Tools), editable birthday, dynamic `Member since` date, real guardian/alert counts, and logout | `expo-image-picker`, `PUT /api/auth/profile`, `expo-secure-store` |
 
 ---
@@ -102,7 +103,7 @@ A full-stack React Native (Android) women's safety application with one-tap SOS 
 | :---: | :---: | :---: | :---: |
 | <!-- ADD SCREENSHOT HERE --> | <!-- ADD SCREENSHOT HERE --> | <!-- ADD SCREENSHOT HERE --> | <!-- ADD SCREENSHOT HERE --> |
 
-| Evidence Camera | Fake Call | Wellness Hub | Current Affairs |
+| Evidence Camera & Gallery | Fake Call | Wellness Hub | Current Affairs |
 | :---: | :---: | :---: | :---: |
 | <!-- ADD SCREENSHOT HERE --> | <!-- ADD SCREENSHOT HERE --> | <!-- ADD SCREENSHOT HERE --> | <!-- ADD SCREENSHOT HERE --> |
 
@@ -126,8 +127,9 @@ A full-stack React Native (Android) women's safety application with one-tap SOS 
 | `expo-location` | `~58.0.23` | GPS coordinates for SOS, Safe Map, and Live Location |
 | `expo-sms` | `~58.0.3` | Pre-filled emergency SMS composer |
 | `expo-contacts` | `~58.0.11` | Reading phone contacts via `expo-contacts/legacy` |
-| `expo-camera`, `expo-video`, `expo-audio`, `expo-image-picker`, `expo-sharing` | `~58.0.x` | Evidence capture, video playback, ringtone, avatar picker, file sharing |
-| `react-native-maps` | `1.29.11` | Interactive map with traffic layer and markers |
+| `expo-camera`, `expo-video`, `expo-audio`, `expo-asset`, `expo-image-picker`, `expo-sharing` | `~58.0.x` | Evidence capture, video playback, ringtone + assets, avatar picker, multi-file sharing |
+| `react-native-webview` | `14.0.1` | Renders interactive Leaflet / OpenStreetMap map with zero API key |
+| `expo-build-properties` | `~58.0.12` | Configures release APK build (`enableMinifyInReleaseBuilds: false` + ProGuard rules) |
 | `react-native-svg`, `expo-linear-gradient`, `@expo/vector-icons`, `@expo-google-fonts/noto-serif` | `15.16.0`, `~58.0.4`, `^15.0.2`, `^0.4.2` | SVG logo, gradients, Ionicons, Noto Serif typography |
 
 ### Backend (`backend/package.json`)
@@ -139,7 +141,7 @@ A full-stack React Native (Android) women's safety application with one-tap SOS 
 | `jsonwebtoken` | `^9.0.3` | Stateless JWT authentication (7-day expiry) |
 | `express-validator` | `^7.3.2` | Request body and query parameter validation |
 | `helmet`, `cors`, `express-rate-limit`, `express-mongo-sanitize` | `^8.3.0`, `^2.8.6`, `^8.7.5`, `^2.2.0` | Security headers, CORS, rate limiting, NoSQL injection protection |
-| `axios`, `rss-parser`, `dotenv` | `^1.21.1`, `^3.13.0`, `^18.0.10` | Nominatim HTTP calls, Google News RSS XML parsing, env config |
+| `axios`, `rss-parser`, `dotenv` | `^1.21.1`, `^3.13.0`, `^18.0.10` | Photon/Nominatim HTTP calls, Google News RSS XML parsing, env config |
 
 ---
 
@@ -149,9 +151,9 @@ A full-stack React Native (Android) women's safety application with one-tap SOS 
 flowchart LR
     A["Mobile App (React Native / Expo)"] -->|HTTPS + JWT| B["REST API (Express on Render)"]
     B -->|Mongoose| C[("MongoDB Atlas")]
-    B -->|Nominatim Search| D["OpenStreetMap API"]
+    B -->|Bounded 5 km Search| D["Photon + Nominatim (OSM)"]
     B -->|RSS XML Feed| E["Google News RSS"]
-    A -->|Map Tiles & Traffic| F["Google Maps SDK"]
+    A -->|Leaflet Tiles| F["OpenStreetMap"]
 ```
 
 ### SOS Flow Sequence
@@ -179,10 +181,6 @@ sequenceDiagram
     API-->>App: Guardian phone numbers
     App->>SMS: Open SMS composer with Google Maps link
 ```
-
-- **Mobile Layer**: Handles UI, local device sensors (GPS, Camera, Contacts, Audio/Vibration), and stores the JWT in `expo-secure-store`.
-- **API Layer**: Express 5 server enforcing rate limits, input validation, JWT verification (`protect` middleware), and per-user data isolation.
-- **Database & External Services**: MongoDB Atlas stores users, guardians, and alerts; Nominatim provides nearby hospitals/police stations; Google News RSS supplies women's safety headlines.
 
 ---
 
@@ -236,45 +234,46 @@ erDiagram
 
 ```text
 reactnative-safeherindia/
-├── .gitignore                        # Ignores .env, node_modules, .expo, and local tool configs
-├── safeher_india_app_logo.svg        # Official SafeHer India SVG logo
+├── .gitignore                             # Ignores .env, node_modules, .expo, and local tool configs
+├── safeher_india_app_logo.svg             # Primary SafeHer India SVG logo
+├── safeher_india_apk_icon_midnight_plum.svg # Midnight Plum APK launcher icon SVG
 ├── backend/
-│   ├── .env.example                  # Environment variable template (no real secrets)
-│   ├── package.json                  # Backend dependencies and scripts
-│   ├── server.js                     # Express entry point, middleware, routes, startup checks
+│   ├── .env.example                       # Environment variable template (no real secrets)
+│   ├── package.json                       # Backend dependencies and scripts
+│   ├── server.js                          # Express entry point, middleware, routes, startup checks
 │   └── src/
-│       ├── config/db.js              # MongoDB Atlas connection setup
+│       ├── config/db.js                   # MongoDB Atlas connection setup
 │       ├── controllers/
-│       │   ├── alertController.js    # Create SOS alert & fetch 50 most recent alerts
-│       │   ├── authController.js     # Register, login (with lockout), getMe, updateProfile, onboarding
-│       │   ├── guardianController.js # List, add (max 5, no duplicates), and delete guardians
-│       │   ├── newsController.js     # Returns cached Google News RSS items
-│       │   └── placesController.js   # Returns nearby hospitals & police stations
+│       │   ├── alertController.js         # Create SOS alert & fetch 50 most recent alerts
+│       │   ├── authController.js          # Register, login (with lockout), getMe, updateProfile, onboarding
+│       │   ├── guardianController.js      # List, add (max 5, no duplicates), and delete guardians
+│       │   ├── newsController.js          # Returns cached Google News RSS items
+│       │   └── placesController.js        # Returns nearby hospitals & police stations
 │       ├── middleware/
-│       │   ├── auth.js               # JWT Bearer verification (`protect`)
-│       │   └── errorHandler.js       # Global error handler (no stack trace leaks)
-│       ├── models/                   # Mongoose schemas: User.js, Guardian.js, Alert.js
-│       ├── routes/                   # Express routes: auth, guardians, alerts, places, news
+│       │   ├── auth.js                    # JWT Bearer verification (`protect`)
+│       │   └── errorHandler.js            # Global error handler (no stack trace leaks)
+│       ├── models/                        # Mongoose schemas: User.js, Guardian.js, Alert.js
+│       ├── routes/                        # Express routes: auth, guardians, alerts, places, news
 │       └── services/
-│           ├── newsService.js        # Fetches & caches Google News RSS for 1 hour (8s timeout)
-│           └── placesService.js      # Queries OpenStreetMap Nominatim & estimates crowd level
+│           ├── newsService.js             # Fetches & caches Google News RSS for 1 hour (8s timeout)
+│           └── placesService.js           # Queries Photon + Nominatim within 5 km & estimates crowd level
 └── mobile/
-    ├── App.jsx                       # Root navigation (Auth stack, Onboarding, MainTabs, Screens)
-    ├── app.json                      # Expo config, Android permissions, plugins, EAS projectId
-    ├── eas.json                      # EAS Build config (`preview` builds `.apk`)
-    ├── index.js                      # Expo root registration
-    ├── package.json                  # Mobile dependencies
-    ├── assets/                       # Icons, splash, login portrait backdrop, ringtone.wav
+    ├── App.jsx                            # Root navigation (Auth stack, Onboarding, MainTabs, Screens)
+    ├── app.json                           # Expo config, Android permissions, Midnight Plum icons, EAS projectId
+    ├── eas.json                           # EAS Build config (`preview` builds `.apk`)
+    ├── index.js                           # Expo root registration
+    ├── package.json                       # Mobile dependencies
+    ├── assets/                            # Midnight Plum icons, splash, login portrait backdrop, ringtone.wav
     └── src/
         ├── api/
-        │   ├── client.js             # Axios instance with SecureStore JWT interceptor
-        │   └── config.js             # Backend API_BASE_URL
+        │   ├── client.js                  # Axios instance with SecureStore JWT interceptor
+        │   └── config.js                  # Backend API_BASE_URL
         ├── components/
-        │   ├── ContactPickerModal.jsx# Searchable phone contact picker (`expo-contacts/legacy`)
-        │   └── SafeHerLogo.jsx       # Reusable SVG logo component
-        ├── context/AuthContext.jsx   # Global auth state, login, register, profile update, logout
-        ├── screens/                  # 19 screens (Splash, Login, Register 1&2, Home, Map, Guardians, More, Profile, EvidenceCamera, FakeCall, Helplines, WellnessHub, ArticleDetail, CurrentAffairs, AlertHistory, SOSCountdown, SOSSent, Legal)
-        └── utils/theme.js            # Shared colors, fonts, spacing, and shadows
+        │   ├── ContactPickerModal.jsx     # Searchable phone contact picker (`expo-contacts/legacy`)
+        │   └── SafeHerLogo.jsx            # Reusable Midnight Plum SVG logo component
+        ├── context/AuthContext.jsx        # Global auth state, login, register, profile update, logout
+        ├── screens/                       # 19 screens (Splash, Login, Register 1&2, Home, Map, Guardians, More, Profile, EvidenceCamera, FakeCall, Helplines, WellnessHub, ArticleDetail, CurrentAffairs, AlertHistory, SOSCountdown, SOSSent, Legal)
+        └── utils/theme.js                 # Shared colors, fonts, spacing, and shadows
 ```
 
 ---
@@ -296,7 +295,7 @@ Base URL: `https://safeherindia-mobileversion.onrender.com/api` (local: `http://
 | `DELETE` | `/api/guardians/:id` | Yes | Remove a guardian owned by the user |
 | `POST` | `/api/alerts` | Yes | Log an SOS alert with `lat` and `lng` |
 | `GET` | `/api/alerts` | Yes | Get up to 50 most recent SOS alerts |
-| `GET` | `/api/places/nearby` | Yes | Get nearby hospitals & police stations (`?lat=&lng=`) |
+| `GET` | `/api/places/nearby` | Yes | Get nearby hospitals & police stations within 5 km (`?lat=&lng=`) |
 | `GET` | `/api/news` | Yes | Get 15 latest India women's safety news items (1h cache) |
 
 <details>
@@ -373,11 +372,11 @@ Base URL: `https://safeherindia-mobileversion.onrender.com/api` (local: `http://
 
 ```json
 // POST /api/alerts Request
-{ "lat": 28.6139, "lng": 77.2090 }
+{ "lat": 23.0987, "lng": 72.5440 }
 ```
 ```json
 // 201 Created
-{ "alert": { "_id": "...", "lat": 28.6139, "lng": 77.209, "createdAt": "2026-11-29T18:10:00.000Z" } }
+{ "alert": { "_id": "...", "lat": 23.0987, "lng": 72.544, "createdAt": "2026-11-30T08:34:00.000Z" } }
 ```
 **Errors:** `400` `"Valid latitude is required"`, `"Valid longitude is required"`.
 </details>
@@ -386,18 +385,18 @@ Base URL: `https://safeherindia-mobileversion.onrender.com/api` (local: `http://
 <summary><strong>GET /api/places/nearby & GET /api/news — Sample Responses</strong></summary>
 
 ```json
-// GET /api/places/nearby?lat=28.6139&lng=77.2090
+// GET /api/places/nearby?lat=23.0987&lng=72.5440
 {
   "places": [
     {
       "id": "hospital-12345",
       "name": "City Hospital",
-      "address": "Connaught Place, New Delhi",
-      "lat": 28.615,
-      "lng": 77.211,
+      "address": "Nearby area",
+      "lat": 23.101,
+      "lng": 72.546,
       "type": "hospital",
-      "distanceMeters": 230,
-      "crowdLevel": "Busy"
+      "distanceMeters": 568,
+      "crowdLevel": "Moderate"
     }
   ]
 }
@@ -440,9 +439,10 @@ Base URL: `https://safeherindia-mobileversion.onrender.com/api` (local: `http://
 
 ## 🗺️ How the Safe Map & Crowd Label Work
 
-- **Map & Live Traffic:** `MapScreen.jsx` uses `react-native-maps` (`<MapView showsUserLocation={true} showsTraffic={true}>`) to render map tiles and Google Maps' traffic layer.
-- **Nearby Hospitals & Police Stations:** `backend/src/services/placesService.js` queries the free **OpenStreetMap Nominatim** search API (`~3 km` bounding box, filtered to `<= 4000 m`, up to 20 results sorted by distance).
-- **Approximate Crowd Label (`Busy` / `Moderate` / `Quiet`):** Neither OpenStreetMap nor free APIs provide real-time live crowd counts. The backend estimates crowd level using nearby place cluster density (`300 m`) and Nominatim's `importance` score:
+- **Interactive Map (`MapScreen.jsx`):** Uses `react-native-webview` with **Leaflet.js** and **OpenStreetMap** tiles (no paid Google Maps API key required, zero native crash in standalone APKs). Tapping any hospital or police station in the list smoothly flies the map to that pin and opens its popup.
+- **Nearby Hospitals & Police Stations (Max 5 km):** `backend/src/services/placesService.js` queries **Nominatim** and **Photon** in parallel inside a strict `0.045°` (~5 km) bounding box, deduplicates results, filters `distanceMeters <= 5000`, and sorts closest first.
+- **Turn-by-Turn Directions:** Tapping **Directions** opens Google Maps navigation directly for the selected place.
+- **Approximate Crowd Label (`Busy` / `Moderate` / `Quiet`):** OpenStreetMap does not provide live foot-traffic counts. The backend approximates crowd level from nearby place cluster density (`300 m`) and place importance:
   - `Busy`: `nearbyCount300m >= 2 || importance >= 0.45`
   - `Moderate`: `nearbyCount300m >= 1 || importance >= 0.25`
   - `Quiet`: otherwise
@@ -454,7 +454,7 @@ Base URL: `https://safeherindia-mobileversion.onrender.com/api` (local: `http://
 ### Prerequisites
 - Node.js (v18+ recommended) and `npm`
 - Git
-- Android phone with **Expo Go** installed (or Android Studio emulator)
+- Android phone with **Expo Go** installed (or standalone `.apk`)
 - Free accounts: **MongoDB Atlas**, **Render**, **Expo (EAS)**, **GitHub**
 
 ### 1. Clone the Repository
@@ -477,7 +477,7 @@ Edit `backend/.env`:
 | `MONGO_URI` | MongoDB Atlas connection string | `mongodb+srv://<user>:<pass>@<cluster>.mongodb.net/safeherindia?retryWrites=true&w=majority` |
 | `JWT_SECRET` | Random secret (`>= 32` chars) for signing JWTs | `<64-byte-hex-string>` |
 | `CORS_ORIGIN` | Allowed origins (`*` for testing) | `*` |
-| `GOOGLE_PLACES_KEY` | Optional/unused (Nominatim is used instead) | `optional` |
+| `GOOGLE_PLACES_KEY` | Optional/unused (Photon + Nominatim are used instead) | `optional` |
 
 Run in dev mode:
 ```bash
@@ -500,7 +500,7 @@ Server running on port 5000
 cd ../mobile
 npm install
 ```
-Open `mobile/src/api/config.js` and set `API_BASE_URL` (use your deployed Render URL `https://safeherindia-mobileversion.onrender.com/api` or your PC's Wi-Fi IP `http://<YOUR_WIFI_IP>:5000/api` for local testing), then start Expo:
+Check `mobile/src/api/config.js` (currently set to `https://safeherindia-mobileversion.onrender.com/api`; change to `http://<YOUR_WIFI_IP>:5000/api` for local backend testing), then start Expo:
 ```bash
 npx expo start --clear
 ```
@@ -530,11 +530,11 @@ npx eas-cli build -p android --profile preview
 
 ## 📖 Usage Guide
 
-1. **Register**: Swipe up on Login → tap *Create an account* → fill Step 1 (Medium/Good/Strong password required) → add a primary emergency contact in Step 2 (or skip).
+1. **Register**: Swipe up on Login → tap *Create an account* → fill Step 1 (Medium/Good/Strong password required) → select a relationship chip and add a primary emergency contact in Step 2 (or skip).
 2. **Manage Guardians**: Open the **Guardians** tab to add up to 5 contacts manually or via **Pick from phone contacts**.
 3. **Test SOS**: Tap the red **SOS** button on **Home** → wait 5 seconds (or tap **CANCEL**) → GPS is logged and SMS opens with your Google Maps link.
-4. **Safe Map**: Open the **Map** tab to view live traffic and nearby hospitals/police stations with directions.
-5. **More Tools**: Access **Evidence Camera** (photo/video + flash + zoom + gallery share), **Fake Call** (ringtone + vibration + active timer), **Helplines**, **Wellness Hub**, **Current Affairs** (live RSS news), **Alert History**, **Share Live Location**, and **Profile**.
+4. **Safe Map**: Open the **Map** tab to view hospitals and police stations within 5 km; tap any card to zoom to it on the map and get Google Maps directions.
+5. **More Tools**: Access **Evidence Camera** (photo/video + flash + zoom + multi-select gallery share), **Fake Call** (ringtone + vibration + active timer), **Helplines**, **Wellness Hub**, **Current Affairs** (live RSS news), **Alert History**, **Share Live Location**, and **Profile**.
 
 ---
 
@@ -555,8 +555,9 @@ curl -H "Authorization: Bearer <TOKEN>" https://safeherindia-mobileversion.onren
 | **Weak Password Block** | Enter `"abc"` in Register Step 1 | Red bar `"Weak"`, Continue disabled | [ ] |
 | **Duplicate Guardian** | Add an already-saved phone number | Alert `"Duplicate Contact"` blocks save | [ ] |
 | **SOS Guard (0 Guardians)** | Tap SOS with 0 guardians | Prompts to **Add Guardian** or **Call 112** | [ ] |
+| **Safe Map (5 km)** | Open Map tab → tap a hospital card | Map pans/zooms to pin & opens popup (<= 5 km) | [ ] |
 | **Fake Call Timer** | Trigger Fake Call → tap **Accept** | Ringtone/vibration stop; `MM:SS` timer runs | [ ] |
-| **Evidence Gallery** | Take photo/video → open **Gallery** | Item appears in grid; share & SMS work | [ ] |
+| **Evidence Multi-Share** | Gallery → **Select** → pick 2 items → **Share Selected** | Shares selected items cleanly | [ ] |
 | **Current Affairs** | Open More Tools → **Current Affairs** | Loads 15 news cards; tap opens browser | [ ] |
 
 **Required Android Permissions:** Location (`ACCESS_FINE_LOCATION`), Contacts (`READ_CONTACTS`), Camera (`CAMERA`), Microphone (`RECORD_AUDIO`), SMS (`SEND_SMS`), Vibration (`VIBRATE`).
@@ -570,8 +571,7 @@ curl -H "Authorization: Bearer <TOKEN>" https://safeherindia-mobileversion.onren
 | `MongoDB authentication failed` | Wrong Atlas user/password | Reset DB user password in Atlas and update `MONGO_URI` |
 | `IP not whitelisted` / timeout on Atlas | Atlas Network Access blocks Render/PC | Add `0.0.0.0/0` in MongoDB Atlas → Network Access |
 | Special characters in `MONGO_URI` password | `@`, `#`, `%` break URI parsing | URL-encode special characters (e.g. `@` → `%40`) |
-| `Network Error` / buffering on phone | Stale local IP or sleeping Render server | Use Render HTTPS URL in `config.js` and wake Render first |
-| Map not showing / blank | Missing Google Maps API key for release APK | Add Android Maps SDK key in `app.json` for production builds |
+| `Network Error` / buffering on phone | Sleeping Render server or stale IP | Open Render URL in browser to wake it, then retry |
 | SMS not opening on emulator | Emulators lack a telephony/SMS app | Test `expo-sms` on a real Android phone |
 | Camera / Location permission denied | User tapped Deny | Enable permissions in Android Settings → Apps → SafeHer India |
 | APK not installing on phone | Unknown sources blocked | Enable **Install unknown apps** for your browser/Files app |
@@ -602,12 +602,12 @@ curl -H "Authorization: Bearer <TOKEN>" https://safeherindia-mobileversion.onren
   Hashed with `bcryptjs` (10 rounds). After 5 consecutive wrong passwords, `lockUntil` is set to 15 minutes in the future and login returns `423 Locked`.
 - **Does SOS send SMS automatically or work offline?**
   `expo-sms` opens the device's native SMS composer pre-filled with guardian numbers and a Google Maps link (the user taps Send—Android/Expo Go restricts silent background SMS). Without internet, the backend `POST /api/alerts` call fails, while GPS + SMS still depend on cellular signal.
-- **Is the crowd label real? Where does traffic data come from?**
-  Traffic comes from `react-native-maps` (`showsTraffic={true}`). The crowd label (`Busy`/`Moderate`/`Quiet`) is an **approximation** computed from nearby Nominatim place density and importance, not live foot-traffic data.
+- **Is the crowd label real? Why OpenStreetMap/Leaflet instead of Google Maps SDK?**
+  The crowd label (`Busy`/`Moderate`/`Quiet`) is an **approximation** computed from nearby place density and importance, not live foot-traffic data. OpenStreetMap/Leaflet inside `react-native-webview` avoids paid Google Cloud billing/API key crashes in standalone APKs while still giving **Directions** via Google Maps.
 - **What happens if Render is asleep? Is it iOS compatible?**
   Render's free tier sleeps after 15 minutes of idle time, causing a ~20–40s cold start on the first request. The React Native code is largely iOS-compatible, though this project only configures and builds for Android.
 - **What was the hardest part and how would you scale it?**
-  Coordinating device permissions (`expo-contacts/legacy`, `expo-camera`, `expo-location`) across Expo SDK 58 and debugging LAN vs. cloud API routing. To scale, I would add Redis caching, background geolocation, push notifications, and cloud media storage.
+  Diagnosing release-only APK crashes (R8 stripping `WorkDatabase_Impl` and `react-native-maps` missing API key) and keeping map search fast within 5 km. To scale, I would add Redis caching, background geolocation, push notifications, and cloud media storage.
 </details>
 
 ---
@@ -616,9 +616,9 @@ curl -H "Authorization: Bearer <TOKEN>" https://safeherindia-mobileversion.onren
 
 - [x] 2-step registration with color-coded password strength validation
 - [x] SOS 5-second countdown with guardian check & SMS composer
-- [x] Guardian Network (max 5, contact picker, duplicate prevention)
-- [x] Safe Map with traffic layer & nearby hospitals/police stations
-- [x] Evidence Camera with flash, zoom, structured gallery & sharing
+- [x] Guardian Network (max 5, contact picker, duplicate prevention, pill chips)
+- [x] Safe Map with interactive OpenStreetMap/Leaflet, 5 km search & list-to-map sync
+- [x] Evidence Camera with flash, zoom, structured gallery & multi-select sharing
 - [x] Fake Call with vibration, ringtone & continuous active-call timer
 - [x] Wellness Hub guides & Current Affairs live Google News RSS feed
 - [ ] Real-time background live location streaming (WebSockets)
@@ -646,7 +646,7 @@ curl -H "Authorization: Bearer <TOKEN>" https://safeherindia-mobileversion.onren
 
 Distributed under the **MIT License**.
 
-**Acknowledgements:** Expo & React Native, MongoDB Atlas, Express.js, OpenStreetMap Nominatim, Google Maps Platform, Google News RSS, and Render.
+**Acknowledgements:** Expo & React Native, MongoDB Atlas, Express.js, OpenStreetMap, Leaflet.js, Photon, Google News RSS, and Render.
 
 ---
 
