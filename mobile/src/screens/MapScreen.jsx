@@ -1,5 +1,5 @@
 // Safe Map screen — interactive OpenStreetMap/Leaflet WebView (no Google Maps API key needed) + nearby hospitals & police
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   View,
   Text,
@@ -16,6 +16,7 @@ import apiClient from '../api/client';
 import { COLORS, FONTS, RADIUS, SHADOW, SPACING } from '../utils/theme';
 
 export default function MapScreen() {
+  const webViewRef = useRef(null);
   const [region, setRegion] = useState(null);
   const [places, setPlaces] = useState([]);
   const [selectedPlace, setSelectedPlace] = useState(null);
@@ -70,6 +71,16 @@ export default function MapScreen() {
     Linking.openURL(url);
   };
 
+  // Selects a place and centers + opens its marker popup on the Leaflet map
+  const handleSelectPlace = (place) => {
+    setSelectedPlace(place);
+    if (webViewRef.current) {
+      webViewRef.current.injectJavaScript(
+        `window.focusPlace && window.focusPlace(${JSON.stringify(place.id)}); true;`
+      );
+    }
+  };
+
   const crowdColor = (level) => {
     if (level === 'Busy') return '#D62839';
     if (level === 'Moderate') return '#D97706';
@@ -113,6 +124,7 @@ export default function MapScreen() {
     L.marker([${region.latitude}, ${region.longitude}], { icon: userIcon }).addTo(map).bindPopup('<b>You are here</b>');
 
     var places = ${markersJson};
+    window.markersById = {};
     places.forEach(function(p) {
       var color = p.type === 'police' ? '#2E9E6B' : '#1E88E5';
       var marker = L.circleMarker([p.lat, p.lng], {
@@ -127,7 +139,15 @@ export default function MapScreen() {
       marker.on('click', function() {
         window.ReactNativeWebView && window.ReactNativeWebView.postMessage(p.id);
       });
+      window.markersById[p.id] = marker;
     });
+    window.focusPlace = function(id) {
+      var m = window.markersById[id];
+      if (m) {
+        map.flyTo(m.getLatLng(), 16, { duration: 0.5 });
+        m.openPopup();
+      }
+    };
   </script>
 </body>
 </html>`;
@@ -159,6 +179,7 @@ export default function MapScreen() {
       {region ? (
         <View style={styles.map}>
           <WebView
+            ref={webViewRef}
             originWhitelist={['*']}
             source={{ html: mapHtml }}
             style={{ flex: 1 }}
@@ -218,7 +239,13 @@ export default function MapScreen() {
           <Text style={styles.emptyText}>No nearby hospitals or police stations found.</Text>
         }
         renderItem={({ item }) => (
-          <TouchableOpacity style={styles.placeCard} onPress={() => setSelectedPlace(item)}>
+          <TouchableOpacity
+            style={[
+              styles.placeCard,
+              selectedPlace?.id === item.id && { borderColor: COLORS.primary, borderWidth: 1.5, backgroundColor: COLORS.blush },
+            ]}
+            onPress={() => handleSelectPlace(item)}
+          >
             <View style={styles.placeLeft}>
               <Text style={styles.placeName}>{item.name}</Text>
               <Text style={styles.placeAddress} numberOfLines={1}>
