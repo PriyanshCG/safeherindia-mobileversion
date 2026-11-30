@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./safeher_india_apk_icon_midnight_plum.svg" alt="SafeHer India Logo" width="110" />
+<img src="./mobile/assets/splash-icon.png" alt="SafeHer India Logo" width="110" />
 
 # SafeHer India
 
