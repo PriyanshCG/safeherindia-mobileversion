@@ -19,7 +19,7 @@ A full-stack React Native (Android) women's safety application with one-tap SOS 
 </p>
 
 <p>
-  <a href="[ADD_GOOGLE_DRIVE_APK_LINK]">Download APK (Google Drive)</a> •
+  <a href="https://drive.google.com/file/d/1kEEALurRFwvmullYBHm8qRNeHJWeH-UQ/view?usp=sharing">Download APK (Google Drive)</a> •
   <a href="https://expo.dev/artifacts/eas/TA9wBD4tVwlDJZWb7lLxrWw14AvVDOY09I6R2OPr0Q4.apk">EAS APK Build</a> •
   <a href="https://safeherindia-mobileversion.onrender.com/">Live Backend API</a> •
   <a href="[ADD_DEMO_VIDEO_LINK]">Demo Video</a> •
