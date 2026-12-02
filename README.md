@@ -22,7 +22,8 @@ A full-stack React Native (Android) women's safety application with one-tap SOS 
   <a href="https://drive.google.com/file/d/1kEEALurRFwvmullYBHm8qRNeHJWeH-UQ/view?usp=sharing">Download APK (Google Drive)</a> •
   <a href="https://expo.dev/artifacts/eas/TA9wBD4tVwlDJZWb7lLxrWw14AvVDOY09I6R2OPr0Q4.apk">EAS APK Build</a> •
   <a href="https://safeherindia-mobileversion.onrender.com/">Live Backend API</a> •
-  <a href="[ADD_DEMO_VIDEO_LINK]">Demo Video</a> •
+  <a href="https://youtu.be/ei3hGYKMxFc">Demo Video (YouTube)</a> •
+  <a href="https://lnkd.in/p/e767Td7F">LinkedIn Post</a> •
   <a href="https://github.com/PriyanshCG/safeherindia-mobileversion/issues">Report a Bug</a>
 </p>
 
@@ -655,8 +656,8 @@ Distributed under the **MIT License**.
 - **Name:** Priyansh Patel
 - **Course:** B.Tech CSE
 - **GitHub:** [PriyanshCG](https://github.com/PriyanshCG)
-- **LinkedIn:** [Priyansh Patel](https://www.linkedin.com/in/priyansh-patel-291377410/)
-- **YouTube:** [@PriyanshPatel-d7i](https://www.youtube.com/@PriyanshPatel-d7i)
+- **LinkedIn:** [Priyansh Patel](https://www.linkedin.com/in/priyansh-patel-291377410/) ([Project Post](https://lnkd.in/p/e767Td7F))
+- **YouTube:** [@PriyanshPatel-d7i](https://www.youtube.com/@PriyanshPatel-d7i) ([Watch Demo Video](https://youtu.be/ei3hGYKMxFc))
 - **Email:** priyansh30407@gmail.com
 
 > If this project helped you, please give it a ⭐ on GitHub!
